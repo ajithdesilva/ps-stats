@@ -1,0 +1,17 @@
+process_names:
+  - name: "snapd"
+    comm:
+      - snapd
+  - name: "process-exporter"
+    exe:
+      - ps-stats
+      
+collector:
+  interval: 5s
+
+metrics:
+  cpu: true
+  memory: true
+  io: true
+  threads: true
+  file_descriptors: true

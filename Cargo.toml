@@ -1,0 +1,45 @@
+[package]
+name = "ps-stats"
+version = "0.1.0"
+authors = ["Ajith de Silva <ajithdesilva@gmail.com>"]
+description = "A Prometheus exporter for Linux process metrics"
+readme = "README.md"
+repository = "https://github.com/ajithdesilva/ps-stats"
+keywords = ["proc", "linux", "process", "prometheus", "exporter"]
+categories = ["command-line-utilities"]
+license = "GPL-3.0-or-later"
+edition = "2024"
+
+[[bin]]
+name = "ps-stats"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+argh = "0.1"
+ctrlc = { version = "3.5", features = ["termination"] }
+getset = "0.1"
+indextree = "4"
+itertools = "0.15"
+libc = "0.2"
+log = "0"
+nom = "8"
+procfs = "0.18"
+regex = "1"
+simplelog = "0.12"
+strum = { version = "0.28", features = ["derive"] }
+thiserror = "2"
+serde = { version = "1.0", features = ["derive"] }
+yaml_serde = "0.10"
+humantime = "2"
+
+[dev-dependencies]
+rand = "0.10"
+
+[profile.release]
+lto = true
+panic = 'abort'
+opt-level = "z"
+debug = false
+strip = true
+codegen-units = 1

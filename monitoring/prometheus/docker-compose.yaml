@@ -1,0 +1,30 @@
+## docker compose up -d
+## docker compose exec prometheus kill -HUP 1
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=1d"
+      
+    networks:
+      - monitoring
+      
+networks:
+  monitoring:
+    name: monitoring
+    external: true
+
+volumes:
+  prometheus_data:

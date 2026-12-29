@@ -1,0 +1,32 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+    
+        {
+            "name": "Debug executable 'ps-stats'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "run",
+                    "--bin=ps-stats"
+                ]
+            },
+            "args": ["--config-path","/run/media/ajith/data1/Developments/rust/ps-stats/config/exporter.yaml","--web-listen-address","0.0.0.0:9256", "--log-level", "info","--log-file","/run/media/ajith/data1/Developments/rust/ps-stats/logs/oprs.log"]
+        },
+        {
+            "name": "Debug unit tests in executable 'ps-stats'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--bin=ps-stats"
+                ]
+            }
+        }
+    ]
+}
