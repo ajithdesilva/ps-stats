@@ -156,9 +156,13 @@ The provisioned dashboard definition is [`dashboard.json`](monitoring/grafana/da
 
 ![Grafana dashboard showing ps-stats process metrics](media/captures/Screenshot1.png)
 
-**Additional process example**
+**Additional process examples**
 
+asterisk
+![Grafana dashboard showing snapd process metrics](media/captures/ps-stats_asterisk.png)
+snapd
 ![Grafana dashboard showing snapd process metrics](media/captures/Screenshot2.png)
+
 [Watch the Grafana monitoring walkthrough](media/captures/Screencast.mp4).
 <video src="media/captures/Screencast.mp4" width="1000%" height="480" controls></video>
 
